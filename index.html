@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CORTEXUS Review Generator PRO+</title>
+
+<style>
+body{
+  font-family: Arial;
+  background: #eef3ff;
+  padding: 15px;
+}
+.card{
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  max-width: 800px;
+  margin: auto;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+.logo{
+  width: 120px;
+  display: block;
+  margin: auto;
+  border-radius: 10px;
+}
+h2{
+  text-align: center;
+}
+button{
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  margin: 5px;
+  font-weight: bold;
+  cursor: pointer;
+  width: 48%;
+}
+.blue{background:#2563eb;color:white;}
+.green{background:#059669;color:white;}
+.red{background:#dc2626;color:white;}
+.output{
+  margin-top:15px;
+  padding:15px;
+  border:1px dashed #ccc;
+  border-radius:10px;
+  min-height:140px;
+  background:#f8fafc;
+  font-size:15px;
+  line-height:1.6;
+}
+.full{
+  width:100%;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<img src="https://i.ibb.co/0y2x0kV/cortexus-logo.png" class="logo">
+
+<h2>CORTEXUS AI Review Generator</h2>
+
+<button class="blue" onclick="genPositive()">👍 Positive Reply</button>
+<button class="red" onclick="genNegative()">👎 Negative Reply</button>
+
+<button class="green full" onclick="copy()">📋 Copy Reply</button>
+<button class="full" onclick="openGoogle()">⭐ Open Google Review Page</button>
+
+<div class="output" id="out">
+Click button to generate reply...
+</div>
+
+</div>
+
+<script>
+
+const googleLink="https://maps.app.goo.gl/xtfqFHcmeHyK5LvJ6";
+
+let usedPos=[];
+let usedNeg=[];
+
+const pos=[
+"Thank you for choosing CORTEXUS Advanced Neuro Rehabilitation, Gomti Nagar Lucknow. We are truly glad to be a part of your recovery journey. Our focus is on providing advanced physiotherapy and neuro rehabilitation services to help patients achieve faster recovery, effective pain relief, and improved quality of life.",
+
+"We sincerely appreciate your valuable feedback. At CORTEXUS Advanced Neuro Rehabilitation in Lucknow, we are committed to delivering high-quality physiotherapy and neuro rehab services tailored to each patient for better recovery outcomes.",
+
+"Thank you for trusting CORTEXUS Advanced Neuro Rehabilitation. Your recovery and satisfaction motivate us to continue providing the best physiotherapy and neuro rehabilitation treatment in Gomti Nagar Lucknow.",
+
+"We are happy to know you had a positive experience with CORTEXUS Advanced Neuro Rehabilitation. Our team is dedicated to providing effective pain relief, stroke rehab, and physiotherapy care in Lucknow.",
+
+"Thank you for your kind words. At CORTEXUS Advanced Neuro Rehabilitation, we focus on advanced physiotherapy techniques and personalized care to ensure faster recovery and long-term health improvement.",
+
+"Your feedback means a lot to us. CORTEXUS Advanced Neuro Rehabilitation in Gomti Nagar Lucknow is always dedicated to delivering the best physiotherapy and neuro rehabilitation services.",
+
+"We truly appreciate your trust in our clinic. At CORTEXUS Advanced Neuro Rehabilitation, we specialize in treating back pain, sciatica, stroke, and neurological conditions with advanced physiotherapy care.",
+
+"Thank you for sharing your experience. Our goal at CORTEXUS Advanced Neuro Rehabilitation is to provide effective pain relief and faster recovery through advanced physiotherapy in Lucknow.",
+
+"We are glad to support your recovery journey. At CORTEXUS Advanced Neuro Rehabilitation, every patient receives personalized physiotherapy and neuro rehab treatment.",
+
+"Thank you for your support. Your positive feedback encourages us to provide even better physiotherapy and neuro rehabilitation services in Gomti Nagar Lucknow."
+];
+
+const neg=[
+"We are sorry to hear about your experience at CORTEXUS Advanced Neuro Rehabilitation. Patient care is our top priority, and we request you to contact us so we can understand your concern and resolve it as soon as possible.",
+
+"We sincerely apologize for your experience. At CORTEXUS Advanced Neuro Rehabilitation in Gomti Nagar Lucknow, we value your feedback and would like to improve our services. Kindly connect with us.",
+
+"We regret that your experience did not meet expectations. Please contact CORTEXUS Advanced Neuro Rehabilitation so we can address your concern and provide better assistance.",
+
+"We are sorry for the inconvenience caused. Your feedback is important to us, and we request you to reach out so we can resolve the issue properly.",
+
+"At CORTEXUS Advanced Neuro Rehabilitation, we always aim to provide the best physiotherapy and neuro rehab care. We apologize for your experience and request you to contact us for better assistance.",
+
+"We understand your concern and sincerely apologize. Kindly contact our clinic so we can improve your experience and provide proper support.",
+
+"Your feedback helps us improve. We are sorry for the inconvenience and request you to contact us so we can assist you better.",
+
+"We apologize for your experience. Please allow us the opportunity to improve and resolve your concern.",
+
+"We are committed to better patient care. Kindly contact our clinic so we can address your issue effectively.",
+
+"We value your feedback and sincerely apologize. Please connect with us so we can provide better service."
+];
+
+function genUnique(arr, usedArr){
+ let available = arr.filter(x=>!usedArr.includes(x));
+ if(available.length===0){usedArr.length=0;available=arr;}
+ let pick = available[Math.floor(Math.random()*available.length)];
+ usedArr.push(pick);
+ return pick;
+}
+
+function genPositive(){
+ document.getElementById('out').innerText = genUnique(pos, usedPos);
+}
+
+function genNegative(){
+ document.getElementById('out').innerText = genUnique(neg, usedNeg);
+}
+
+function copy(){
+ navigator.clipboard.writeText(document.getElementById('out').innerText);
+ alert('Copied Successfully');
+}
+
+function openGoogle(){
+ window.open(googleLink,'_blank');
+}
+
+</script>
+
+</body>
+</html>
